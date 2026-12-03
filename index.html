@@ -32,6 +32,11 @@
       padding: 0;
     }
 
+    html,
+    body {
+      overflow-x: hidden;
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg);
@@ -75,8 +80,8 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      min-height: 40px;
-      padding: 8px 14px;
+      min-height: 44px;
+      padding: 10px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background-color: var(--surface);
@@ -112,6 +117,7 @@
 
     .settings-panel.is-open {
       display: block;
+      animation: cardSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .settings-header {
@@ -142,9 +148,9 @@
     }
 
     .icon-close-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
@@ -179,10 +185,10 @@
 
     .key-input {
       width: 100%;
-      height: 46px;
+      height: 48px;
       padding: 0 14px;
       font-family: inherit;
-      font-size: 0.9375rem;
+      font-size: 1rem;
       color: var(--text-primary);
       background-color: var(--surface);
       border: 1px solid var(--border);
@@ -203,8 +209,8 @@
     }
 
     .btn-primary {
-      min-height: 46px;
-      padding: 10px 18px;
+      min-height: 48px;
+      padding: 12px 20px;
       border-radius: 12px;
       border: none;
       background-color: var(--accent);
@@ -221,8 +227,8 @@
     }
 
     .btn-secondary {
-      min-height: 46px;
-      padding: 10px 16px;
+      min-height: 48px;
+      padding: 12px 18px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background-color: var(--surface);
@@ -326,7 +332,7 @@
       height: 48px;
       padding: 0 16px 0 44px;
       font-family: inherit;
-      font-size: 0.9375rem;
+      font-size: 1rem;
       color: var(--text-primary);
       background-color: var(--surface);
       border: 1px solid var(--border);
@@ -368,7 +374,10 @@
       border: 1.5px solid var(--border);
       border-radius: var(--radius-card);
       cursor: pointer;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+      touch-action: pan-y;
+      animation: cardSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--card-index, 0) * 65ms);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.2s ease;
     }
 
     .movie-card:hover {
@@ -470,8 +479,8 @@
 
     .choose-btn {
       width: 100%;
-      min-height: 44px;
-      padding: 10px 16px;
+      min-height: 48px;
+      padding: 12px 18px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background-color: var(--surface);
@@ -569,6 +578,8 @@
       border: 1.5px solid var(--border);
       border-radius: var(--radius-card);
       overflow: hidden;
+      animation: cardSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--card-index, 0) * 75ms);
       transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
     }
 
@@ -695,6 +706,26 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 14px;
+      animation: cardSlideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .matches-status-card.is-empty {
+      background-color: var(--surface);
+      border-style: dashed;
+      border-color: var(--border-strong);
+      align-items: center;
+      text-align: center;
+      padding: 40px 24px;
+    }
+
+    .status-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
     }
 
     .matches-status-card.is-error {
@@ -702,8 +733,15 @@
       border-color: #fecaca;
     }
 
+    .status-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
     .status-title {
-      font-size: 1rem;
+      font-size: 1.0625rem;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -723,14 +761,14 @@
     }
 
     .retry-btn {
-      min-height: 42px;
-      padding: 9px 18px;
-      border-radius: 10px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 12px;
       border: none;
       background-color: var(--accent);
       color: #ffffff;
       font-family: inherit;
-      font-size: 0.875rem;
+      font-size: 0.9375rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -741,6 +779,91 @@
 
     .retry-btn:hover {
       background-color: var(--accent-hover);
+    }
+
+    .loading-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      border-radius: var(--radius-card);
+      border: 1.5px solid var(--accent-border);
+      background-color: var(--accent-soft);
+      animation: cardSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .spinner {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2.5px solid var(--accent-border);
+      border-top-color: var(--accent);
+      flex-shrink: 0;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .btn-spinner {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      flex-shrink: 0;
+      display: none;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .continue-btn.is-loading .btn-spinner {
+      display: inline-block;
+    }
+
+    .continue-btn.is-loading .btn-arrow {
+      display: none;
+    }
+
+    .loading-text-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .loading-text-sub {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes cardSlideIn {
+      from {
+        opacity: 0;
+        transform: translate3d(40px, -28px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .movie-card,
+      .match-card,
+      .matches-status-card,
+      .settings-panel.is-open,
+      .loading-banner {
+        animation: none;
+      }
+
+      .spinner,
+      .btn-spinner {
+        animation: none;
+      }
     }
 
     .skeleton-grid {
@@ -851,8 +974,8 @@
 
     .continue-btn {
       flex-shrink: 0;
-      min-height: 44px;
-      padding: 10px 20px;
+      min-height: 48px;
+      padding: 12px 20px;
       border-radius: 12px;
       border: none;
       background-color: var(--accent);
@@ -1178,11 +1301,11 @@
         No example movies match that search. Try clearing the filter.
       </div>
 
-      <section id="matchesSection" class="matches-section" aria-live="polite">
+      <section id="matchesSection" class="matches-section is-visible" aria-live="polite">
         <div class="matches-header">
           <div class="matches-eyebrow">Recommended for you</div>
-          <h2 class="matches-heading" id="matchesHeading">Movie matches</h2>
-          <p class="matches-subtitle" id="matchesSubtitle">Curated picks that share the mood and spirit of your choice.</p>
+          <h2 class="matches-heading" id="matchesHeading">Your movie matches</h2>
+          <p class="matches-subtitle" id="matchesSubtitle">Pick a film above to get three personalized recommendations.</p>
         </div>
         <div id="matchesContent"></div>
       </section>
@@ -1196,8 +1319,9 @@
         <div class="selection-name" id="selectedMovieName"></div>
       </div>
       <button type="button" class="continue-btn" id="continueBtn">
-        <span>Find matches</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <span class="btn-spinner" aria-hidden="true"></span>
+        <span class="btn-label">Find matches</span>
+        <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 12h14"></path>
           <path d="m12 5 7 7-7 7"></path>
         </svg>
@@ -1217,7 +1341,7 @@
       const selectionBar = document.getElementById('selectionBar');
       const selectedMovieName = document.getElementById('selectedMovieName');
       const continueBtn = document.getElementById('continueBtn');
-      const continueBtnLabel = continueBtn.querySelector('span');
+      const continueBtnLabel = continueBtn.querySelector('.btn-label');
 
       const settingsToggle = document.getElementById('settingsToggle');
       const settingsPanel = document.getElementById('settingsPanel');
@@ -1414,9 +1538,55 @@
         }
       }
 
+      function renderInitialEmptyState() {
+        matchesHeading.textContent = 'Your movie matches';
+        matchesSubtitle.textContent = 'Pick a film above to get three tailored recommendations.';
+
+        const box = document.createElement('div');
+        box.className = 'matches-status-card is-empty';
+
+        const iconWrap = document.createElement('div');
+        iconWrap.className = 'status-icon';
+        iconWrap.setAttribute('aria-hidden', 'true');
+        iconWrap.innerHTML = `
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+            <path d="M7 4v16"></path>
+            <path d="M17 4v16"></path>
+            <path d="M2 12h20"></path>
+          </svg>
+        `;
+
+        const heading = document.createElement('h3');
+        heading.className = 'status-title';
+        heading.textContent = 'Ready when you are';
+
+        const copy = document.createElement('p');
+        copy.className = 'status-copy';
+        copy.textContent = 'Choose any movie card above (or swipe a card from right to left), then tap Find matches to see what to watch next.';
+
+        box.append(iconWrap, heading, copy);
+        matchesContent.replaceChildren(box);
+        matchesSection.classList.add('is-visible');
+      }
+
       function renderLoadingState(movieTitle) {
         matchesHeading.textContent = `Finding matches for "${movieTitle}"`;
-        matchesSubtitle.textContent = 'Asking Gemini for films with a similar mood and story.';
+        matchesSubtitle.textContent = 'Gemini is thinking...';
+
+        const fragment = document.createDocumentFragment();
+
+        const banner = document.createElement('div');
+        banner.className = 'loading-banner';
+        banner.setAttribute('role', 'status');
+        banner.innerHTML = `
+          <span class="spinner" aria-hidden="true"></span>
+          <div>
+            <div class="loading-text-title">Gemini is thinking...</div>
+            <div class="loading-text-sub">Looking for three films that match the tone and spirit of your pick.</div>
+          </div>
+        `;
+        fragment.appendChild(banner);
 
         const grid = document.createElement('div');
         grid.className = 'skeleton-grid';
@@ -1436,16 +1606,19 @@
           grid.appendChild(card);
         }
 
-        matchesContent.replaceChildren(grid);
+        fragment.appendChild(grid);
+        matchesContent.replaceChildren(fragment);
         matchesSection.classList.add('is-visible');
       }
 
-      function renderFriendlyError(title, message, showRetry = true) {
-        matchesHeading.textContent = 'Could not load matches';
-        matchesSubtitle.textContent = 'Try again in a moment.';
+      function renderFriendlyError(title, message, options = {}) {
+        const { showRetry = true, showSettings = false } = options;
+        matchesHeading.textContent = 'Something went wrong';
+        matchesSubtitle.textContent = 'You can try again right away.';
 
         const box = document.createElement('div');
         box.className = 'matches-status-card is-error';
+        box.setAttribute('role', 'alert');
 
         const heading = document.createElement('h3');
         heading.className = 'status-title';
@@ -1457,21 +1630,37 @@
 
         box.append(heading, copy);
 
-        if (showRetry) {
-          const retryBtn = document.createElement('button');
-          retryBtn.type = 'button';
-          retryBtn.className = 'retry-btn';
-          retryBtn.innerHTML = `
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
-              <path d="M21 3v5h-5"></path>
-              <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
-              <path d="M8 16H3v5"></path>
-            </svg>
-            <span>Retry</span>
-          `;
-          retryBtn.addEventListener('click', findMatches);
-          box.appendChild(retryBtn);
+        if (showRetry || showSettings) {
+          const actions = document.createElement('div');
+          actions.className = 'status-actions';
+
+          if (showRetry) {
+            const retryBtn = document.createElement('button');
+            retryBtn.type = 'button';
+            retryBtn.className = 'retry-btn';
+            retryBtn.innerHTML = `
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+                <path d="M21 3v5h-5"></path>
+                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+                <path d="M8 16H3v5"></path>
+              </svg>
+              <span>Retry</span>
+            `;
+            retryBtn.addEventListener('click', findMatches);
+            actions.appendChild(retryBtn);
+          }
+
+          if (showSettings) {
+            const settingsBtn = document.createElement('button');
+            settingsBtn.type = 'button';
+            settingsBtn.className = 'btn-secondary';
+            settingsBtn.textContent = 'Open Settings';
+            settingsBtn.addEventListener('click', () => setSettingsOpen(true, false));
+            actions.appendChild(settingsBtn);
+          }
+
+          box.appendChild(actions);
         }
 
         matchesContent.replaceChildren(box);
@@ -1488,6 +1677,7 @@
         matches.forEach((movie, index) => {
           const card = document.createElement('article');
           card.className = 'match-card';
+          card.style.setProperty('--card-index', index);
 
           const posterBox = document.createElement('div');
           posterBox.className = 'match-poster';
@@ -1654,9 +1844,9 @@
         if (!apiKey) {
           setSettingsOpen(true, true);
           renderFriendlyError(
-            'Gemini API key needed',
-            'Please add your free Gemini API key from aistudio.google.com/apikey in Settings above, then try again.',
-            false
+            'Add your Gemini API key to get started',
+            'Paste a free key from aistudio.google.com/apikey into Settings above, then tap Find matches.',
+            { showRetry: false, showSettings: true }
           );
           return;
         }
@@ -1666,7 +1856,8 @@
         const requestId = ++activeRequestId;
 
         continueBtn.disabled = true;
-        continueBtnLabel.textContent = 'Finding matches...';
+        continueBtn.classList.add('is-loading');
+        continueBtnLabel.textContent = 'Thinking...';
         renderLoadingState(selectedTitle);
         matchesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -1691,10 +1882,29 @@
           if (requestId !== activeRequestId) return;
 
           if (!response.ok) {
-            const friendlyApiMessage = response.status === 401 || response.status === 403
-              ? 'Your Gemini API key was rejected. Check your key in Settings and try again.'
-              : 'Gemini could not process your request right now. Please try again.';
-            renderFriendlyError('Unable to reach Gemini', friendlyApiMessage, true);
+            if (response.status === 400 || response.status === 401 || response.status === 403) {
+              renderFriendlyError(
+                'Check your Gemini API key',
+                'That API key was not accepted. Open Settings to double-check your key, then tap Retry.',
+                { showRetry: true, showSettings: true }
+              );
+              return;
+            }
+
+            if (response.status === 429) {
+              renderFriendlyError(
+                'Gemini is busy right now',
+                'Too many requests were sent in a short time. Wait a few seconds and tap Retry.',
+                { showRetry: true }
+              );
+              return;
+            }
+
+            renderFriendlyError(
+              'Gemini is temporarily unavailable',
+              'Google could not complete this request right now. Please tap Retry in a moment.',
+              { showRetry: true }
+            );
             return;
           }
 
@@ -1706,18 +1916,36 @@
             data.candidates[0].content.parts[0] &&
             data.candidates[0].content.parts[0].text;
 
-          const matches = parseGeminiMatches(rawText);
-          renderMatches(selectedTitle, matches, requestId);
+          if (!rawText) {
+            renderFriendlyError(
+              'No recommendations came back',
+              'Gemini sent an empty reply. Tap Retry to ask for a fresh set of movie matches.',
+              { showRetry: true }
+            );
+            return;
+          }
+
+          try {
+            const matches = parseGeminiMatches(rawText);
+            renderMatches(selectedTitle, matches, requestId);
+          } catch (_) {
+            renderFriendlyError(
+              'We could not display those picks',
+              'Gemini replied in an unexpected format. Tap Retry to get a fresh set of matches.',
+              { showRetry: true }
+            );
+          }
         } catch (_) {
           if (requestId !== activeRequestId) return;
           renderFriendlyError(
-            'We hit a snag preparing your matches',
-            'The response could not be displayed cleanly. Click Retry to ask Gemini for a fresh set of movies.',
-            true
+            'No connection to Gemini',
+            'Check your internet connection and tap Retry to try again.',
+            { showRetry: true }
           );
         } finally {
           if (requestId === activeRequestId) {
             continueBtn.disabled = false;
+            continueBtn.classList.remove('is-loading');
             continueBtnLabel.textContent = 'Find matches';
           }
         }
@@ -1752,8 +1980,57 @@
 
       continueBtn.addEventListener('click', findMatches);
 
-      cards.forEach((card) => {
-        card.addEventListener('click', () => selectCard(card));
+      cards.forEach((card, index) => {
+        card.style.setProperty('--card-index', index);
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let swipedThisTouch = false;
+
+        card.addEventListener('touchstart', (event) => {
+          if (event.touches.length !== 1) return;
+          touchStartX = event.touches[0].clientX;
+          touchStartY = event.touches[0].clientY;
+          swipedThisTouch = false;
+        }, { passive: true });
+
+        card.addEventListener('touchmove', (event) => {
+          if (event.touches.length !== 1) return;
+          const dx = event.touches[0].clientX - touchStartX;
+          const dy = event.touches[0].clientY - touchStartY;
+          if (dx < -14 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            const clampedX = Math.max(dx * 0.45, -28);
+            const clampedY = Math.min(Math.max(dy * 0.25, 0), 14);
+            card.style.transform = `translate3d(${clampedX}px, ${clampedY}px, 0)`;
+          }
+        }, { passive: true });
+
+        card.addEventListener('touchend', (event) => {
+          card.style.transform = '';
+          if (event.changedTouches.length !== 1) return;
+          const dx = event.changedTouches[0].clientX - touchStartX;
+          const dy = event.changedTouches[0].clientY - touchStartY;
+          if (dx < -48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            swipedThisTouch = true;
+            selectCard(card);
+            setTimeout(() => {
+              swipedThisTouch = false;
+            }, 400);
+          }
+        }, { passive: true });
+
+        card.addEventListener('touchcancel', () => {
+          card.style.transform = '';
+          swipedThisTouch = false;
+        }, { passive: true });
+
+        card.addEventListener('click', () => {
+          if (swipedThisTouch) {
+            swipedThisTouch = false;
+            return;
+          }
+          selectCard(card);
+        });
       });
 
       searchInput.addEventListener('input', () => {
@@ -1763,7 +2040,10 @@
         cards.forEach((card) => {
           const matches = card.dataset.search.includes(query);
           card.style.display = matches ? '' : 'none';
-          if (matches) visibleCount += 1;
+          if (matches) {
+            card.style.setProperty('--card-index', visibleCount);
+            visibleCount += 1;
+          }
         });
 
         resultsLabel.textContent = visibleCount === 1
@@ -1775,6 +2055,7 @@
 
       apiKeyInput.value = getSavedKey();
       syncKeyUi();
+      renderInitialEmptyState();
     })();
   </script>
 </body>
