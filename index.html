@@ -54,6 +54,13 @@
       margin-bottom: 36px;
     }
 
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
     .brand {
       display: inline-flex;
       align-items: center;
@@ -62,6 +69,208 @@
       font-weight: 600;
       color: var(--accent);
       letter-spacing: -0.01em;
+    }
+
+    .settings-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .settings-trigger:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background-color: var(--surface-muted);
+    }
+
+    .settings-trigger.has-key {
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    /* Settings Panel */
+    .settings-panel {
+      display: none;
+      margin-bottom: 32px;
+      padding: 24px;
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-card);
+    }
+
+    .settings-panel.is-open {
+      display: block;
+    }
+
+    .settings-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .settings-title {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .settings-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .settings-subtitle a {
+      color: var(--accent);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .icon-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .icon-close-btn:hover {
+      background-color: var(--surface-muted);
+      color: var(--text-primary);
+    }
+
+    .settings-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .settings-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .settings-input-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .key-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      color: var(--text-primary);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-input);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .key-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .settings-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .settings-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .settings-status {
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .settings-alert {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+    }
+
+    .settings-alert.is-visible {
+      display: block;
+    }
+
+    .settings-alert a {
+      color: var(--accent);
+      font-weight: 600;
     }
 
     .brand-icon {
@@ -309,6 +518,288 @@
       display: block;
     }
 
+    /* Matches Section */
+    .matches-section {
+      display: none;
+      margin-top: 48px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+
+    .matches-section.is-visible {
+      display: block;
+    }
+
+    .matches-header {
+      margin-bottom: 24px;
+    }
+
+    .matches-eyebrow {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .matches-heading {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .matches-subtitle {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .matches-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .match-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .match-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 10px 28px rgba(17, 24, 39, 0.07);
+      transform: translateY(-2px);
+    }
+
+    .match-poster {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: #18181b;
+      overflow: hidden;
+    }
+
+    .match-poster-art {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+
+    .match-poster.has-photo .match-poster-art {
+      opacity: 0;
+    }
+
+    .match-poster-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      pointer-events: none;
+    }
+
+    .match-poster-kicker {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .match-poster-headline {
+      font-size: 1.125rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .match-poster-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .match-poster-img.is-portrait {
+      object-fit: contain;
+      padding: 14px;
+    }
+
+    .match-poster-img.is-loaded {
+      opacity: 1;
+    }
+
+    .match-poster.has-photo .match-poster-caption {
+      opacity: 0;
+    }
+
+    .match-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px 24px 24px;
+      flex: 1;
+    }
+
+    .match-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .match-title {
+      font-size: 1.1875rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .match-year {
+      flex-shrink: 0;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+
+    .match-reason {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .matches-status-card {
+      padding: 28px 24px;
+      border-radius: var(--radius-card);
+      border: 1.5px solid var(--border);
+      background-color: var(--surface-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .matches-status-card.is-error {
+      background-color: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .status-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .matches-status-card.is-error .status-title {
+      color: #991b1b;
+    }
+
+    .status-copy {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+    }
+
+    .matches-status-card.is-error .status-copy {
+      color: #7f1d1d;
+    }
+
+    .retry-btn {
+      min-height: 42px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .retry-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .skeleton-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .skeleton-card {
+      border-radius: var(--radius-card);
+      border: 1.5px solid var(--border);
+      overflow: hidden;
+      background-color: var(--surface);
+    }
+
+    .skeleton-poster {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: #f1f5f9;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    .skeleton-body {
+      padding: 20px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skeleton-line {
+      height: 14px;
+      border-radius: 6px;
+      background-color: #f1f5f9;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    .skeleton-line.is-title {
+      height: 20px;
+      width: 68%;
+    }
+
+    .skeleton-line.is-short {
+      width: 45%;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.55;
+      }
+    }
+
+    .continue-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
     /* Sticky Selection Bar */
     .selection-bar {
       position: fixed;
@@ -389,7 +880,9 @@
         font-size: 2.5rem;
       }
 
-      .movie-grid {
+      .movie-grid,
+      .matches-grid,
+      .skeleton-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 24px;
       }
@@ -397,10 +890,21 @@
       .selection-bar {
         padding: 16px 32px;
       }
+
+      .settings-input-row {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .key-input {
+        flex: 1;
+      }
     }
 
     @media (min-width: 960px) {
-      .movie-grid {
+      .movie-grid,
+      .matches-grid,
+      .skeleton-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
@@ -409,16 +913,26 @@
 <body>
   <div class="page">
     <header class="header">
-      <div class="brand">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="4" width="20" height="16" rx="3"></rect>
-            <path d="M7 4v16"></path>
-            <path d="M17 4v16"></path>
-            <path d="M2 12h20"></path>
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+              <path d="M7 4v16"></path>
+              <path d="M17 4v16"></path>
+              <path d="M2 12h20"></path>
+            </svg>
+          </span>
+          <span>Movie Matchmaker</span>
+        </div>
+
+        <button type="button" class="settings-trigger" id="settingsToggle" aria-expanded="false" aria-controls="settingsPanel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
-        </span>
-        <span>Movie Matchmaker</span>
+          <span>Settings</span>
+        </button>
       </div>
 
       <div class="hero-copy">
@@ -426,6 +940,49 @@
         <p>Pick a film you enjoyed or feel like watching tonight. We will use it as the starting point for your next match.</p>
       </div>
     </header>
+
+    <section class="settings-panel" id="settingsPanel" aria-label="API key settings">
+      <div class="settings-header">
+        <div>
+          <h2 class="settings-title">Gemini API Settings</h2>
+          <p class="settings-subtitle">
+            Get a free API key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>.
+          </p>
+        </div>
+        <button type="button" class="icon-close-btn" id="settingsClose" aria-label="Close settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form class="settings-form" id="settingsForm">
+        <div class="settings-alert" id="missingKeyAlert" role="alert">
+          Add a free Gemini API key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> before finding matches.
+        </div>
+
+        <label class="settings-label" for="apiKeyInput">Gemini API key</label>
+        <div class="settings-input-row">
+          <input
+            id="apiKeyInput"
+            class="key-input"
+            type="password"
+            placeholder="Paste your Gemini API key..."
+            autocomplete="off"
+          >
+          <div class="settings-actions">
+            <button type="submit" class="btn-primary">Save key</button>
+            <button type="button" class="btn-secondary" id="clearKeyBtn">Clear</button>
+          </div>
+        </div>
+
+        <div class="settings-meta">
+          <span>Your key stays in this browser only.</span>
+          <span class="settings-status" id="keyStatus"></span>
+        </div>
+      </form>
+    </section>
 
     <section class="controls" aria-label="Filter movies">
       <div class="search-wrap">
@@ -620,6 +1177,15 @@
       <div id="emptyState" class="empty-state">
         No example movies match that search. Try clearing the filter.
       </div>
+
+      <section id="matchesSection" class="matches-section" aria-live="polite">
+        <div class="matches-header">
+          <div class="matches-eyebrow">Recommended for you</div>
+          <h2 class="matches-heading" id="matchesHeading">Movie matches</h2>
+          <p class="matches-subtitle" id="matchesSubtitle">Curated picks that share the mood and spirit of your choice.</p>
+        </div>
+        <div id="matchesContent"></div>
+      </section>
     </main>
   </div>
 
@@ -641,12 +1207,365 @@
 
   <script>
     (function () {
+      const STORAGE_KEY = 'gemini_key';
+      const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent';
+
       const cards = Array.from(document.querySelectorAll('.movie-card'));
       const searchInput = document.getElementById('movieSearch');
       const resultsLabel = document.getElementById('resultsLabel');
       const emptyState = document.getElementById('emptyState');
       const selectionBar = document.getElementById('selectionBar');
       const selectedMovieName = document.getElementById('selectedMovieName');
+      const continueBtn = document.getElementById('continueBtn');
+      const continueBtnLabel = continueBtn.querySelector('span');
+
+      const settingsToggle = document.getElementById('settingsToggle');
+      const settingsPanel = document.getElementById('settingsPanel');
+      const settingsClose = document.getElementById('settingsClose');
+      const settingsForm = document.getElementById('settingsForm');
+      const apiKeyInput = document.getElementById('apiKeyInput');
+      const clearKeyBtn = document.getElementById('clearKeyBtn');
+      const keyStatus = document.getElementById('keyStatus');
+      const missingKeyAlert = document.getElementById('missingKeyAlert');
+
+      const matchesSection = document.getElementById('matchesSection');
+      const matchesHeading = document.getElementById('matchesHeading');
+      const matchesSubtitle = document.getElementById('matchesSubtitle');
+      const matchesContent = document.getElementById('matchesContent');
+
+      let selectedCard = null;
+      let activeRequestId = 0;
+
+      const POSTER_THEMES = [
+        {
+          match: /sci-fi|space|future|mystery|cyber/i,
+          bg: '#0f172a',
+          shapeA: '#1e293b',
+          shapeB: '#0ea5e9',
+          accent: '#f59e0b',
+          motif: 'orbit'
+        },
+        {
+          match: /thriller|crime|noir|suspense|horror/i,
+          bg: '#18181b',
+          shapeA: '#27272a',
+          shapeB: '#dc2626',
+          accent: '#fbbf24',
+          motif: 'spotlight'
+        },
+        {
+          match: /romance|love|drama|music|family/i,
+          bg: '#292524',
+          shapeA: '#44403c',
+          shapeB: '#ea580c',
+          accent: '#fde68a',
+          motif: 'horizon'
+        },
+        {
+          match: /comedy|indie|slice|adventure|animation/i,
+          bg: '#132a24',
+          shapeA: '#1d3f36',
+          shapeB: '#14b8a6',
+          accent: '#fb923c',
+          motif: 'marquee'
+        },
+        {
+          match: /action|history|war|western|documentary/i,
+          bg: '#0c2238',
+          shapeA: '#163554',
+          shapeB: '#38bdf8',
+          accent: '#fcd34d',
+          motif: 'peaks'
+        }
+      ];
+
+      function getSavedKey() {
+        return (localStorage.getItem(STORAGE_KEY) || '').trim();
+      }
+
+      function syncKeyUi(statusMessage) {
+        const hasKey = Boolean(getSavedKey());
+        settingsToggle.classList.toggle('has-key', hasKey);
+        if (statusMessage) {
+          keyStatus.textContent = statusMessage;
+        } else {
+          keyStatus.textContent = hasKey ? 'Key saved in this browser' : 'No key saved';
+        }
+        if (hasKey) {
+          missingKeyAlert.classList.remove('is-visible');
+        }
+      }
+
+      function setSettingsOpen(open, showMissingAlert = false) {
+        settingsPanel.classList.toggle('is-open', open);
+        settingsToggle.setAttribute('aria-expanded', String(open));
+        missingKeyAlert.classList.toggle('is-visible', open && showMissingAlert);
+
+        if (open) {
+          apiKeyInput.value = getSavedKey();
+          settingsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          apiKeyInput.focus();
+        }
+      }
+
+      function pickPosterTheme(genres, index) {
+        const joined = genres.join(' ');
+        const matched = POSTER_THEMES.find((theme) => theme.match.test(joined));
+        return matched || POSTER_THEMES[index % POSTER_THEMES.length];
+      }
+
+      function buildPosterSvg(theme) {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', '0 0 400 300');
+        svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+        svg.setAttribute('class', 'match-poster-art');
+        svg.setAttribute('aria-hidden', 'true');
+
+        let shapes = `<rect width="400" height="300" fill="${theme.bg}" />`;
+
+        if (theme.motif === 'orbit') {
+          shapes += `
+            <circle cx="290" cy="95" r="88" fill="${theme.shapeA}" />
+            <circle cx="290" cy="95" r="54" fill="none" stroke="${theme.shapeB}" stroke-width="2" opacity="0.65" />
+            <circle cx="290" cy="95" r="18" fill="${theme.accent}" />
+            <circle cx="105" cy="70" r="3" fill="#ffffff" opacity="0.7" />
+            <circle cx="155" cy="48" r="2" fill="#ffffff" opacity="0.5" />
+            <circle cx="72" cy="128" r="2.5" fill="#ffffff" opacity="0.6" />
+            <path d="M0 240 Q180 185 400 230 L400 300 L0 300 Z" fill="${theme.shapeA}" />
+          `;
+        } else if (theme.motif === 'spotlight') {
+          shapes += `
+            <polygon points="240,0 400,0 315,245 110,245" fill="${theme.shapeA}" />
+            <circle cx="255" cy="90" r="38" fill="${theme.accent}" opacity="0.85" />
+            <rect x="242" y="132" width="26" height="108" rx="6" fill="${theme.bg}" />
+            <rect x="0" y="220" width="400" height="80" fill="#111113" />
+            <line x1="40" y1="54" x2="128" y2="54" stroke="${theme.shapeB}" stroke-width="3" stroke-linecap="round" />
+          `;
+        } else if (theme.motif === 'horizon') {
+          shapes += `
+            <circle cx="285" cy="135" r="64" fill="${theme.shapeB}" opacity="0.85" />
+            <circle cx="285" cy="135" r="40" fill="${theme.accent}" />
+            <rect x="0" y="168" width="400" height="132" fill="${theme.shapeA}" />
+            <path d="M52 220 L52 120 A64 64 0 0 1 180 120 L180 220 Z" fill="${theme.bg}" opacity="0.85" />
+          `;
+        } else if (theme.motif === 'marquee') {
+          shapes += `
+            <rect x="44" y="34" width="312" height="150" rx="18" fill="${theme.shapeA}" />
+            <circle cx="292" cy="96" r="42" fill="${theme.accent}" />
+            <rect x="76" y="66" width="128" height="14" rx="7" fill="${theme.shapeB}" />
+            <rect x="76" y="94" width="92" height="10" rx="5" fill="#ffffff" opacity="0.35" />
+            <rect x="0" y="216" width="400" height="84" fill="#0f201b" />
+          `;
+        } else {
+          shapes += `
+            <circle cx="305" cy="78" r="34" fill="${theme.accent}" />
+            <polygon points="40,245 165,95 290,245" fill="${theme.shapeA}" />
+            <polygon points="180,245 285,120 390,245" fill="${theme.shapeB}" opacity="0.45" />
+            <rect x="0" y="225" width="400" height="75" fill="#091929" />
+          `;
+        }
+
+        svg.innerHTML = shapes;
+        return svg;
+      }
+
+      async function fetchMoviePoster(movie, imgEl, posterBox, requestId) {
+        try {
+          const yearTerm = movie.year ? ` ${movie.year}` : '';
+          const searchTerm = `"${movie.title}"${yearTerm} film`;
+          const url =
+            `https://en.wikipedia.org/w/api.php?action=query&generator=search` +
+            `&gsrsearch=${encodeURIComponent(searchTerm)}&gsrlimit=3` +
+            `&prop=pageimages|extracts&exintro=1&explaintext=1&exchars=180` +
+            `&piprop=thumbnail&pithumbsize=500&pilicense=any&format=json&origin=*`;
+
+          const res = await fetch(url);
+          if (!res.ok || requestId !== activeRequestId) return;
+
+          const data = await res.json().catch(() => null);
+          const pages = data && data.query && data.query.pages
+            ? Object.values(data.query.pages).sort((a, b) => (a.index || 0) - (b.index || 0))
+            : [];
+
+          const filmPage = pages.find((page) => {
+            if (!page.thumbnail || !page.thumbnail.source) return false;
+            const text = `${page.title || ''} ${page.extract || ''}`.toLowerCase();
+            return text.includes('film') || text.includes('movie');
+          });
+
+          if (!filmPage || requestId !== activeRequestId) return;
+
+          imgEl.alt = `${movie.title} poster`;
+          imgEl.onload = () => {
+            if (requestId !== activeRequestId) return;
+            if (imgEl.naturalHeight > imgEl.naturalWidth) {
+              imgEl.classList.add('is-portrait');
+            }
+            imgEl.classList.add('is-loaded');
+            posterBox.classList.add('has-photo');
+          };
+          imgEl.onerror = () => {
+            imgEl.remove();
+          };
+          imgEl.src = filmPage.thumbnail.source;
+        } catch (_) {
+          // Keep the bespoke SVG poster art if the lookup fails.
+        }
+      }
+
+      function renderLoadingState(movieTitle) {
+        matchesHeading.textContent = `Finding matches for "${movieTitle}"`;
+        matchesSubtitle.textContent = 'Asking Gemini for films with a similar mood and story.';
+
+        const grid = document.createElement('div');
+        grid.className = 'skeleton-grid';
+
+        for (let i = 0; i < 3; i += 1) {
+          const card = document.createElement('div');
+          card.className = 'skeleton-card';
+          card.innerHTML = `
+            <div class="skeleton-poster"></div>
+            <div class="skeleton-body">
+              <div class="skeleton-line is-title"></div>
+              <div class="skeleton-line is-short"></div>
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        }
+
+        matchesContent.replaceChildren(grid);
+        matchesSection.classList.add('is-visible');
+      }
+
+      function renderFriendlyError(title, message, showRetry = true) {
+        matchesHeading.textContent = 'Could not load matches';
+        matchesSubtitle.textContent = 'Try again in a moment.';
+
+        const box = document.createElement('div');
+        box.className = 'matches-status-card is-error';
+
+        const heading = document.createElement('h3');
+        heading.className = 'status-title';
+        heading.textContent = title;
+
+        const copy = document.createElement('p');
+        copy.className = 'status-copy';
+        copy.textContent = message;
+
+        box.append(heading, copy);
+
+        if (showRetry) {
+          const retryBtn = document.createElement('button');
+          retryBtn.type = 'button';
+          retryBtn.className = 'retry-btn';
+          retryBtn.innerHTML = `
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+              <path d="M21 3v5h-5"></path>
+              <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+              <path d="M8 16H3v5"></path>
+            </svg>
+            <span>Retry</span>
+          `;
+          retryBtn.addEventListener('click', findMatches);
+          box.appendChild(retryBtn);
+        }
+
+        matchesContent.replaceChildren(box);
+        matchesSection.classList.add('is-visible');
+      }
+
+      function renderMatches(selectedTitle, matches, requestId) {
+        matchesHeading.textContent = `Matches for "${selectedTitle}"`;
+        matchesSubtitle.textContent = 'Recommended films that share its tone, themes, and atmosphere.';
+
+        const grid = document.createElement('div');
+        grid.className = 'matches-grid';
+
+        matches.forEach((movie, index) => {
+          const card = document.createElement('article');
+          card.className = 'match-card';
+
+          const posterBox = document.createElement('div');
+          posterBox.className = 'match-poster';
+
+          const theme = pickPosterTheme(movie.genres, index);
+          posterBox.style.backgroundColor = theme.bg;
+          posterBox.appendChild(buildPosterSvg(theme));
+
+          const caption = document.createElement('div');
+          caption.className = 'match-poster-caption';
+
+          const kicker = document.createElement('span');
+          kicker.className = 'match-poster-kicker';
+          kicker.textContent = movie.genres.length > 0
+            ? movie.genres.slice(0, 2).join(' · ')
+            : 'Recommended film';
+
+          const headline = document.createElement('span');
+          headline.className = 'match-poster-headline';
+          headline.textContent = movie.title;
+
+          caption.append(kicker, headline);
+          posterBox.appendChild(caption);
+
+          const imgEl = document.createElement('img');
+          imgEl.className = 'match-poster-img';
+          imgEl.loading = 'lazy';
+          imgEl.decoding = 'async';
+          posterBox.appendChild(imgEl);
+
+          const body = document.createElement('div');
+          body.className = 'match-body';
+
+          const titleRow = document.createElement('div');
+          titleRow.className = 'match-title-row';
+
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'match-title';
+          titleEl.textContent = movie.title;
+          titleRow.appendChild(titleEl);
+
+          if (movie.year) {
+            const yearEl = document.createElement('span');
+            yearEl.className = 'match-year';
+            yearEl.textContent = movie.year;
+            titleRow.appendChild(yearEl);
+          }
+
+          body.appendChild(titleRow);
+
+          if (movie.genres.length > 0) {
+            const genreList = document.createElement('div');
+            genreList.className = 'genre-list';
+            movie.genres.forEach((genre) => {
+              const tag = document.createElement('span');
+              tag.className = 'genre-tag';
+              tag.textContent = genre;
+              genreList.appendChild(tag);
+            });
+            body.appendChild(genreList);
+          }
+
+          if (movie.reason) {
+            const reasonEl = document.createElement('p');
+            reasonEl.className = 'match-reason';
+            reasonEl.textContent = movie.reason;
+            body.appendChild(reasonEl);
+          }
+
+          card.append(posterBox, body);
+          grid.appendChild(card);
+
+          fetchMoviePoster(movie, imgEl, posterBox, requestId);
+        });
+
+        matchesContent.replaceChildren(grid);
+        matchesSection.classList.add('is-visible');
+      }
 
       function selectCard(targetCard) {
         const alreadySelected = targetCard.classList.contains('is-selected');
@@ -660,13 +1579,178 @@
         });
 
         if (!alreadySelected) {
+          selectedCard = targetCard;
           selectedMovieName.textContent = targetCard.dataset.title;
           selectionBar.classList.add('is-visible');
         } else {
+          selectedCard = null;
           selectedMovieName.textContent = '';
           selectionBar.classList.remove('is-visible');
         }
       }
+
+      function buildPrompt(card) {
+        const title = card.dataset.title;
+        const director = card.querySelector('.movie-director').textContent;
+        const synopsis = card.querySelector('.movie-synopsis').textContent;
+        const genres = Array.from(card.querySelectorAll('.genre-tag'))
+          .map((tag) => tag.textContent)
+          .join(', ');
+
+        return (
+          `The user chose this movie as a starting point:\n` +
+          `Title: ${title}\n` +
+          `Genres: ${genres}\n` +
+          `${director}\n` +
+          `Synopsis: ${synopsis}\n\n` +
+          `Recommend 3 real movies that match its tone, themes, and atmosphere. ` +
+          `Write each "reason" to spark curiosity about what makes the film memorable without spoiling its ending.\n\n` +
+          `Respond with ONLY valid JSON and nothing else, in this shape:\n` +
+          `[{ "title": "...", "year": 2021, "reason": "...", "genres": ["..."] }]`
+        );
+      }
+
+      function parseGeminiMatches(rawText) {
+        if (typeof rawText !== 'string') {
+          throw new Error('Unexpected response');
+        }
+
+        let cleaned = rawText.trim();
+        cleaned = cleaned
+          .replace(/^```(?:json)?\s*\r?\n?/i, '')
+          .replace(/\r?\n?\s*```\s*$/i, '')
+          .trim();
+
+        const parsed = JSON.parse(cleaned);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          throw new Error('Empty movie list');
+        }
+
+        const normalized = parsed
+          .filter((item) => item && typeof item.title === 'string' && item.title.trim())
+          .map((item) => ({
+            title: item.title.trim(),
+            year: item.year !== undefined && item.year !== null ? String(item.year).trim() : '',
+            reason: typeof item.reason === 'string' ? item.reason.trim() : '',
+            genres: Array.isArray(item.genres)
+              ? item.genres
+                  .filter((genre) => typeof genre === 'string' && genre.trim())
+                  .map((genre) => genre.trim())
+                  .slice(0, 4)
+              : []
+          }));
+
+        if (normalized.length === 0) {
+          throw new Error('No valid movies found');
+        }
+
+        return normalized;
+      }
+
+      async function findMatches() {
+        if (!selectedCard) return;
+
+        const apiKey = getSavedKey();
+        if (!apiKey) {
+          setSettingsOpen(true, true);
+          renderFriendlyError(
+            'Gemini API key needed',
+            'Please add your free Gemini API key from aistudio.google.com/apikey in Settings above, then try again.',
+            false
+          );
+          return;
+        }
+
+        const selectedTitle = selectedCard.dataset.title;
+        const prompt = buildPrompt(selectedCard);
+        const requestId = ++activeRequestId;
+
+        continueBtn.disabled = true;
+        continueBtnLabel.textContent = 'Finding matches...';
+        renderLoadingState(selectedTitle);
+        matchesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        try {
+          const response = await fetch(GEMINI_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': apiKey
+            },
+            body: JSON.stringify({
+              contents: [
+                {
+                  parts: [{ text: prompt }]
+                }
+              ]
+            })
+          });
+
+          const data = await response.json().catch(() => null);
+
+          if (requestId !== activeRequestId) return;
+
+          if (!response.ok) {
+            const friendlyApiMessage = response.status === 401 || response.status === 403
+              ? 'Your Gemini API key was rejected. Check your key in Settings and try again.'
+              : 'Gemini could not process your request right now. Please try again.';
+            renderFriendlyError('Unable to reach Gemini', friendlyApiMessage, true);
+            return;
+          }
+
+          const rawText = data &&
+            data.candidates &&
+            data.candidates[0] &&
+            data.candidates[0].content &&
+            data.candidates[0].content.parts &&
+            data.candidates[0].content.parts[0] &&
+            data.candidates[0].content.parts[0].text;
+
+          const matches = parseGeminiMatches(rawText);
+          renderMatches(selectedTitle, matches, requestId);
+        } catch (_) {
+          if (requestId !== activeRequestId) return;
+          renderFriendlyError(
+            'We hit a snag preparing your matches',
+            'The response could not be displayed cleanly. Click Retry to ask Gemini for a fresh set of movies.',
+            true
+          );
+        } finally {
+          if (requestId === activeRequestId) {
+            continueBtn.disabled = false;
+            continueBtnLabel.textContent = 'Find matches';
+          }
+        }
+      }
+
+      settingsToggle.addEventListener('click', () => {
+        const isOpen = settingsPanel.classList.contains('is-open');
+        setSettingsOpen(!isOpen, false);
+      });
+
+      settingsClose.addEventListener('click', () => {
+        setSettingsOpen(false, false);
+      });
+
+      settingsForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const key = apiKeyInput.value.trim();
+        if (key) {
+          localStorage.setItem(STORAGE_KEY, key);
+          syncKeyUi('Saved');
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+          syncKeyUi('Key removed');
+        }
+      });
+
+      clearKeyBtn.addEventListener('click', () => {
+        apiKeyInput.value = '';
+        localStorage.removeItem(STORAGE_KEY);
+        syncKeyUi('Key removed');
+      });
+
+      continueBtn.addEventListener('click', findMatches);
 
       cards.forEach((card) => {
         card.addEventListener('click', () => selectCard(card));
@@ -688,6 +1772,9 @@
 
         emptyState.classList.toggle('is-visible', visibleCount === 0);
       });
+
+      apiKeyInput.value = getSavedKey();
+      syncKeyUi();
     })();
   </script>
 </body>
